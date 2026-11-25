@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>MediBot - AI Healthcare Assistant</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+<div class="app-container">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo-section">
+
+            <div class="logo-icon">
+                +
+            </div>
+
+            <div>
+
+                <h2>MediBot</h2>
+
+                <span>
+                    AI Healthcare Assistant
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <button
+                class="nav-item active"
+                data-page="dashboard"
+            >
+
+                <span class="nav-icon">⌂</span>
+
+                Dashboard
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                data-page="consultation"
+            >
+
+                <span class="nav-icon">✚</span>
+
+                AI Consultation
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                data-page="patients"
+            >
+
+                <span class="nav-icon">♙</span>
+
+                Patient Records
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                data-page="add-patient"
+            >
+
+                <span class="nav-icon">＋</span>
+
+                Add Patient
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                data-page="history"
+            >
+
+                <span class="nav-icon">▤</span>
+
+                Consultation History
+
+            </button>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="system-status">
+
+                <span class="status-dot"></span>
+
+                <div>
+
+                    <strong>System Online</strong>
+
+                    <small>MediBot is ready</small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================================
+         MAIN AREA
+    ====================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- TOP HEADER -->
+
+        <header class="top-header">
+
+            <div>
+
+                <h1 id="page-title">
+                    Dashboard
+                </h1>
+
+                <p id="page-subtitle">
+                    Welcome to your healthcare management dashboard.
+                </p>
+
+            </div>
+
+
+            <div class="header-actions">
+
+                <button
+                    class="header-ai-button"
+                    onclick="showPage('consultation')"
+                >
+
+                    ✚
+                    New Consultation
+
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- =================================================
+             DASHBOARD
+        ================================================== -->
+
+        <section
+            id="dashboard"
+            class="page active-page"
+        >
+
+
+            <div class="welcome-banner">
+
+                <div>
+
+                    <span class="welcome-label">
+                        MEDIBOT AI
+                    </span>
+
+                    <h2>
+                        Your intelligent healthcare assistant
+                    </h2>
+
+                    <p>
+                        Manage patients, conduct AI-assisted
+                        consultations and maintain medical records
+                        from one place.
+                    </p>
+
+                    <button
+                        class="primary-button"
+                        onclick="showPage('consultation')"
+                    >
+
+                        Start Consultation →
+
+                    </button>
+
+                </div>
+
+
+                <div class="welcome-icon">
+
+                    ⚕️
+
+                </div>
+
+            </div>
+
+
+            <!-- STAT CARDS -->
+
+            <div class="stats-grid">
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon blue">
+                        ♙
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Total Patients
+                        </span>
+
+                        <h3 id="total-patients">
+                            0
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon green">
+                        ✚
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Today's Consultations
+                        </span>
+
+                        <h3 id="today-consultations">
+                            0
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon purple">
+                        ▤
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Total Consultations
+                        </span>
+
+                        <h3 id="total-consultations">
+                            0
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon orange">
+                        ♥
+                    </div>
+
+                    <div>
+
+                        <span>
+                            AI Assistant
+                        </span>
+
+                        <h3>
+                            Active
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- RECENT PATIENTS -->
+
+            <div class="dashboard-grid">
+
+
+                <div class="dashboard-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h3>
+                                Recent Patients
+                            </h3>
+
+                            <p>
+                                Recently registered patients
+                            </p>
+
+                        </div>
+
+                        <button
+                            class="text-button"
+                            onclick="showPage('patients')"
+                        >
+
+                            View All
+
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        id="recent-patients"
+                        class="recent-list"
+                    >
+
+                        <div class="empty-state">
+                            No patients available.
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- QUICK ACTIONS -->
+
+                <div class="dashboard-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h3>
+                                Quick Actions
+                            </h3>
+
+                            <p>
+                                Frequently used actions
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="quick-actions">
+
+
+                        <button
+                            onclick="showPage('consultation')"
+                            class="quick-action"
+                        >
+
+                            <span class="quick-icon blue">
+                                ✚
+                            </span>
+
+                            <div>
+
+                                <strong>
+                                    AI Consultation
+                                </strong>
+
+                                <small>
+                                    Start a new health consultation
+                                </small>
+
+                            </div>
+
+                        </button>
+
+
+                        <button
+                            onclick="showPage('add-patient')"
+                            class="quick-action"
+                        >
+
+                            <span class="quick-icon green">
+                                ＋
+                            </span>
+
+                            <div>
+
+                                <strong>
+                                    Add Patient
+                                </strong>
+
+                                <small>
+                                    Register a new patient
+                                </small>
+
+                            </div>
+
+                        </button>
+
+
+                        <button
+                            onclick="showPage('history')"
+                            class="quick-action"
+                        >
+
+                            <span class="quick-icon purple">
+                                ▤
+                            </span>
+
+                            <div>
+
+                                <strong>
+                                    View History
+                                </strong>
+
+                                <small>
+                                    View previous consultations
+                                </small>
+
+                            </div>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             AI CONSULTATION
+        ================================================== -->
+
+        <section
+            id="consultation"
+            class="page"
+        >
+
+            <div class="consultation-layout">
+
+
+                <!-- LEFT -->
+
+                <div class="consultation-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h3>
+                                AI Health Consultation
+                            </h3>
+
+                            <p>
+                                Describe your symptoms or health question.
+                            </p>
+
+                        </div>
+
+                        <span class="ai-badge">
+                            AI Powered
+                        </span>
+
+                    </div>
+
+
+                    <div class="patient-selection">
+
+                        <label>
+                            Select Patient
+                        </label>
+
+                        <select
+                            id="consultation-patient"
+                        >
+
+                            <option value="">
+                                Select a patient
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div
+                        id="chat-box"
+                        class="chat-box"
+                    >
+
+                        <div class="bot-message">
+
+                            <div class="message-avatar">
+                                AI
+                            </div>
+
+                            <div class="message-content">
+
+                                <strong>
+                                    MediBot
+                                </strong>
+
+                                <p>
+                                    Hello! I am MediBot, your AI
+                                    healthcare assistant. Please
+                                    describe the patient's symptoms
+                                    or health concern.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="chat-input-area">
+
+                        <textarea
+                            id="chat-input"
+                            placeholder="Describe symptoms, e.g. I have fever, cough and headache..."
+                            rows="3"
+                        ></textarea>
+
+
+                        <button
+                            id="send-button"
+                            class="send-button"
+                            onclick="sendMessage()"
+                        >
+
+                            Send
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="medical-disclaimer">
+
+                        <strong>Medical Disclaimer:</strong>
+
+                        MediBot provides general health information
+                        for educational purposes only. It does not
+                        provide a confirmed medical diagnosis.
+
+                    </div>
+
+                </div>
+
+
+                <!-- RIGHT -->
+
+                <div class="consultation-side">
+
+
+                    <div class="side-card">
+
+                        <div class="card-header">
+
+                            <div>
+
+                                <h3>
+                                    Consultation Details
+                                </h3>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Symptoms
+                            </label>
+
+                            <textarea
+                                id="consultation-symptoms"
+                                placeholder="Symptoms will appear here..."
+                            ></textarea>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Condition / Disease
+                            </label>
+
+                            <input
+                                type="text"
+                                id="consultation-disease"
+                                placeholder="Enter condition"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                AI Advice
+                            </label>
+
+                            <textarea
+                                id="consultation-advice"
+                                placeholder="AI advice will appear here..."
+                            ></textarea>
+
+                        </div>
+
+
+                        <button
+                            class="primary-button full-width"
+                            onclick="saveConsultation()"
+                        >
+
+                            Save Consultation
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="side-card tips-card">
+
+                        <h3>
+                            💡 Tips
+                        </h3>
+
+                        <ul>
+
+                            <li>
+                                Describe symptoms clearly.
+                            </li>
+
+                            <li>
+                                Mention duration if known.
+                            </li>
+
+                            <li>
+                                Select the correct patient.
+                            </li>
+
+                            <li>
+                                Consult a doctor for serious symptoms.
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             PATIENT RECORDS
+        ================================================== -->
+
+        <section
+            id="patients"
+            class="page"
+        >
+
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>
+                        Patient Records
+                    </h2>
+
+                    <p>
+                        Manage registered patient information.
+                    </p>
+
+                </div>
+
+                <button
+                    class="primary-button"
+                    onclick="showPage('add-patient')"
+                >
+
+                    ＋ Add Patient
+
+                </button>
+
+            </div>
+
+
+            <div class="search-box">
+
+                <input
+                    type="text"
+                    id="patient-search"
+                    placeholder="Search patient by name..."
+                    oninput="filterPatients()"
+                >
+
+            </div>
+
+
+            <div
+                id="patient-grid"
+                class="patient-grid"
+            >
+
+                <div class="empty-state">
+                    Loading patients...
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             ADD PATIENT
+        ================================================== -->
+
+        <section
+            id="add-patient"
+            class="page"
+        >
+
+
+            <div class="form-container">
+
+
+                <div class="form-card">
+
+                    <div class="form-title">
+
+                        <div class="form-icon">
+                            ♙
+                        </div>
+
+                        <div>
+
+                            <h2>
+                                Add New Patient
+                            </h2>
+
+                            <p>
+                                Enter the patient's basic information.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <form
+                        id="patient-form"
+                        onsubmit="addPatient(event)"
+                    >
+
+
+                        <div class="form-grid">
+
+
+                            <div class="form-group">
+
+                                <label>
+                                    Full Name *
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="patient-name"
+                                    placeholder="Enter full name"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label>
+                                    Age *
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="patient-age"
+                                    placeholder="Enter age"
+                                    min="1"
+                                    max="120"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label>
+                                    Gender *
+                                </label>
+
+                                <select
+                                    id="patient-gender"
+                                    required
+                                >
+
+                                    <option value="">
+                                        Select gender
+                                    </option>
+
+                                    <option value="Male">
+                                        Male
+                                    </option>
+
+                                    <option value="Female">
+                                        Female
+                                    </option>
+
+                                    <option value="Other">
+                                        Other
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label>
+                                    Phone
+                                </label>
+
+                                <input
+                                    type="tel"
+                                    id="patient-phone"
+                                    placeholder="Enter phone number"
+                                >
+
+                            </div>
+
+
+                            <div class="form-group full">
+
+                                <label>
+                                    Email
+                                </label>
+
+                                <input
+                                    type="email"
+                                    id="patient-email"
+                                    placeholder="Enter email address"
+                                >
+
+                            </div>
+
+
+                        </div>
+
+
+                        <div class="form-actions">
+
+                            <button
+                                type="button"
+                                class="secondary-button"
+                                onclick="showPage('dashboard')"
+                            >
+
+                                Cancel
+
+                            </button>
+
+                            <button
+                                type="submit"
+                                class="primary-button"
+                            >
+
+                                Add Patient
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             HISTORY
+        ================================================== -->
+
+        <section
+            id="history"
+            class="page"
+        >
+
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>
+                        Consultation History
+                    </h2>
+
+                    <p>
+                        Previous AI-assisted medical consultations.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="history-list"
+                class="history-list"
+            >
+
+                <div class="empty-state">
+                    Loading consultation history...
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+</div>
+
+
+<!-- =========================================================
+     TOAST
+========================================================== -->
+
+<div
+    id="toast"
+    class="toast"
+>
+
+    <span id="toast-message">
+        Message
+    </span>
+
+</div>
+
+
+<script
+    src="{{ url_for('static', filename='script.js') }}"
+></script>
+
+</body>
+
+</html>
